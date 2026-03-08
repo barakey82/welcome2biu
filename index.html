@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="שער הכניסה לסגל האקדמי של אוניברסיטת בר-אילן. מתחילים להשפיע על המחר. היום." />
+  <title>ברוכים הבאים לסגל | אוניברסיטת בר-אילן</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── BIU Brand Variables ─────────────────────────────────── */
+    :root {
+      --green-900: #004D36;
+      --green-700: #006747;
+      --green-500: #008C5E;
+      --sky:       #78CDE6;
+      --gold:      #C69C6D;
+      --digital:   #F0AB00;
+      --navy:      #1C1C28;
+      --muted:     #6E6E73;
+      --bg:        #F5F5F7;
+      --white:     #FFFFFF;
+      --ak-green:  #34C759;
+      --ak-brown:  #8B572A;
+      --radius:    16px;
+      --shadow:    0 4px 32px rgba(0,0,0,.08);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,.14);
+      --trans:     .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ─── Reset & Base ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    /* ─── Utility ─────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ─── Scroll-reveal ─────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left  { opacity:0; transform:translateX(40px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal-left.visible { opacity:1; transform:none; }
+    .reveal-right { opacity:0; transform:translateX(-40px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal-right.visible { opacity:1; transform:none; }
+
+    /* ─── NAVBAR ──────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: background var(--trans), box-shadow var(--trans), padding var(--trans);
+      padding: 0;
+    }
+    #navbar.floating {
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 2px 24px rgba(0,103,71,.10);
+    }
+    #navbar.at-top {
+      background: transparent;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1.5rem;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    .nav-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-symbol {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(28,28,40,.15);
+    }
+    .nav-title {
+      display: none;
+    }
+    @media(min-width:900px) {
+      .nav-title {
+        display: block;
+      }
+      .nav-title h1 {
+        font-size: .95rem;
+        font-weight: 700;
+        color: var(--green-700);
+        line-height: 1.2;
+      }
+      .nav-title p {
+        font-size: .78rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    @media(min-width:768px) { .nav-links { display: flex; } }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--navy);
+      opacity: .75;
+      transition: opacity var(--trans), color var(--trans);
+      position: relative;
+    }
+    .nav-links a::after {
+      content:'';
+      position:absolute;
+      bottom:-4px; right:0;
+      width:0; height:2px;
+      background: var(--green-700);
+      transition: width var(--trans);
+    }
+    .nav-links a:hover { opacity: 1; color: var(--green-700); }
+    .nav-links a:hover::after { width: 100%; }
+    #navbar.at-top .nav-links a { color: white; opacity: .9; }
+    #navbar.at-top .nav-links a:hover { opacity: 1; }
+    #navbar.at-top .nav-links a::after { background: var(--sky); }
+    .nav-cta {
+      background: var(--digital);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: .88rem;
+      padding: .55rem 1.25rem;
+      border-radius: 8px;
+      transition: background var(--trans), transform var(--trans);
+      white-space: nowrap;
+      display: none;
+    }
+    @media(min-width:768px) { .nav-cta { display: block; } }
+    .nav-cta:hover { background: #D99A00; transform: translateY(-1px); }
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    @media(min-width:768px) { .hamburger { display: none; } }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all var(--trans);
+    }
+    #navbar.at-top .hamburger span { background: white; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 76px; left: 0; right: 0;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(0,103,71,.1);
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    #mobile-menu a {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--navy);
+      display: block;
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--bg);
+    }
+    #mobile-menu .mob-cta {
+      margin-top: 1rem;
+      display: block;
+      background: var(--digital);
+      color: var(--navy);
+      font-weight: 700;
+      padding: .85rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-900) 0%, var(--green-700) 50%, #007a55 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg-shapes {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .08;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-shape:nth-child(1) {
+      width: 600px; height: 600px;
+      background: var(--sky);
+      top: -200px; left: -150px;
+      animation-duration: 9s;
+    }
+    .hero-shape:nth-child(2) {
+      width: 400px; height: 400px;
+      background: var(--digital);
+      bottom: -100px; right: -100px;
+      animation-duration: 11s;
+      animation-delay: -3s;
+    }
+    .hero-shape:nth-child(3) {
+      width: 250px; height: 250px;
+      background: var(--gold);
+      top: 40%; right: 20%;
+      animation-duration: 7s;
+      animation-delay: -5s;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-30px) scale(1.05); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 76px;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media(min-width:900px) {
+      .hero-inner { grid-template-columns: 3fr 2fr; }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(120,205,230,.15);
+      border: 1px solid rgba(120,205,230,.3);
+      color: var(--sky);
+      font-size: .82rem;
+      font-weight: 600;
+      padding: .35rem 1rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--sky);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .6; transform: scale(1.4); }
+    }
+    .hero-h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -.02em;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--sky);
+    }
+    .hero-slogan {
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-weight: 800;
+      color: var(--sky);
+      letter-spacing: .01em;
+      margin-bottom: 1rem;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,.82);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .btn-primary {
+      background: var(--digital);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: .85rem 2rem;
+      border-radius: 10px;
+      border: none;
+      transition: all var(--trans);
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      box-shadow: 0 4px 24px rgba(240,171,0,.3);
+    }
+    .btn-primary:hover { background: #D99A00; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(240,171,0,.4); }
+    .btn-ghost {
+      background: rgba(255,255,255,.12);
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: .85rem 2rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(8px);
+      transition: all var(--trans);
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+    .hero-mini-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .hero-mini-stat { text-align: center; }
+    .hero-mini-stat strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+    }
+    .hero-mini-stat span {
+      font-size: .78rem;
+      color: rgba(255,255,255,.6);
+      margin-top: 4px;
+      display: block;
+    }
+    .hero-visual {
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    @media(min-width:900px) { .hero-visual { display: flex; } }
+    .hero-visual-ring {
+      position: relative;
+      width: 300px;
+      height: 300px;
+    }
+    .hero-visual-ring::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border: 2px dashed rgba(120,205,230,.3);
+      border-radius: 50%;
+      animation: spin 30s linear infinite;
+    }
+    .hero-visual-ring::after {
+      content: '';
+      position: absolute;
+      inset: -50px;
+      border: 1px solid rgba(120,205,230,.1);
+      border-radius: 50%;
+      animation: spin 50s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-visual-img {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 50%;
+      -webkit-mask-image: radial-gradient(circle at center, black 38%, rgba(0,0,0,.6) 55%, transparent 72%);
+      mask-image:         radial-gradient(circle at center, black 38%, rgba(0,0,0,.6) 55%, transparent 72%);
+      filter: drop-shadow(0 0 48px rgba(120,205,230,.25));
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: rgba(255,255,255,.5);
+      font-size: .75rem;
+      animation: bounce 2s ease-in-out infinite;
+      z-index: 2;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+    .hero-scroll svg { opacity: .5; }
+
+    /* ─── STATS BAR ──────────────────────────────────────────── */
+    #stats {
+      background: white;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 2px 20px rgba(0,0,0,.04);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+    @media(min-width:600px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-item {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-left: 1px solid rgba(0,0,0,.06);
+      position: relative;
+      transition: background var(--trans);
+    }
+    .stat-item:first-child { border-left: none; }
+    .stat-item:hover { background: var(--bg); }
+    .stat-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .stat-icon svg { width: 24px; height: 24px; }
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+    .stat-label {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── SECTION TITLES ────────────────────────────────────── */
+    .section-tag {
+      display: inline-block;
+      background: rgba(0,103,71,.08);
+      color: var(--green-700);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .3rem .9rem;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .section-h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: .75rem;
+    }
+    .section-h2 em { font-style: normal; color: var(--green-700); }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    /* ─── TABS SECTION ──────────────────────────────────────── */
+    #journey { padding: 6rem 0; }
+    .journey-header { margin-bottom: 3rem; }
+    .journey-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media(min-width:900px) {
+      .journey-layout { grid-template-columns: 280px 1fr; }
+    }
+    .tab-nav {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,.06);
+      height: fit-content;
+    }
+    @media(min-width:900px) { .tab-nav { position: sticky; top: 96px; } }
+    .tab-nav-title {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .5rem .75rem;
+      margin-bottom: .5rem;
+    }
+    .tab-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .9rem .85rem;
+      border-radius: 10px;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      transition: all var(--trans);
+      text-align: right;
+      border: none;
+      position: relative;
+    }
+    .tab-btn-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--trans);
+    }
+    .tab-btn-icon svg { width: 18px; height: 18px; color: var(--muted); }
+    .tab-btn:hover { color: var(--navy); background: var(--bg); }
+    .tab-btn.active {
+      color: var(--green-700);
+      background: rgba(0,103,71,.06);
+    }
+    .tab-btn.active .tab-btn-icon {
+      background: var(--green-700);
+    }
+    .tab-btn.active .tab-btn-icon svg { color: white; }
+    .tab-btn-arrow {
+      margin-right: auto;
+      margin-left: 0;
+      width: 16px; height: 16px;
+      opacity: 0;
+      transition: opacity var(--trans), transform var(--trans);
+      color: var(--green-500);
+    }
+    .tab-btn.active .tab-btn-arrow { opacity: 1; }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+      animation: fadeUp .4s ease both;
+    }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .panel-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,.06);
+      min-height: 480px;
+    }
+    .panel-h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: .75rem;
+    }
+    .panel-lead {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    /* Process steps */
+    .steps { display: flex; flex-direction: column; gap: 1.25rem; }
+    .step {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid transparent;
+      transition: all var(--trans);
+    }
+    .step:hover { border-color: rgba(0,103,71,.2); background: white; box-shadow: var(--shadow); }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--green-700);
+      color: white;
+      font-weight: 800;
+      font-size: .95rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step h4 { font-weight: 700; color: var(--navy); margin-bottom: .35rem; }
+    .step p  { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+    /* Grants grid */
+    .grants-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media(min-width:600px) { .grants-grid { grid-template-columns: 1fr 1fr; } }
+    .grant-card {
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid rgba(0,0,0,.06);
+      transition: all var(--trans);
+    }
+    .grant-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .grant-card.featured {
+      background: linear-gradient(135deg, var(--green-700), var(--green-900));
+      color: white;
+      grid-column: 1 / -1;
+    }
+    .grant-card.featured h3 { color: white; }
+    .grant-card.featured p  { color: rgba(255,255,255,.82); }
+    .grant-card:not(.featured) { background: var(--bg); }
+    .grant-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .6rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .grant-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .grant-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .78rem;
+      font-weight: 700;
+      background: rgba(240,171,0,.2);
+      color: var(--digital);
+      padding: .2rem .65rem;
+      border-radius: 99px;
+      margin-bottom: .75rem;
+    }
+    .grant-card.featured .grant-badge {
+      background: rgba(240,171,0,.25);
+      color: var(--digital);
+    }
+    .grant-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--digital);
+      margin-top: .75rem;
+      transition: gap var(--trans);
+    }
+    .grant-link:hover { gap: .6rem; }
+
+    /* Labs checklist */
+    .labs-image {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 200px;
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      display: flex; align-items: flex-end;
+      margin-bottom: 1.75rem;
+      position: relative;
+    }
+    .labs-image-overlay {
+      padding: 1.25rem 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,.6), transparent);
+      width: 100%;
+    }
+    .labs-image-overlay h3 { color: white; font-weight: 700; font-size: 1.1rem; }
+    .labs-image-overlay p  { color: var(--sky); font-size: .85rem; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .checklist li {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .check-icon {
+      width: 28px; height: 28px;
+      background: rgba(0,140,94,.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .check-icon svg { width: 14px; height: 14px; color: var(--green-500); }
+    .checklist strong { display: block; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .checklist span   { font-size: .9rem; color: var(--muted); line-height: 1.5; }
+
+    /* Infra cards */
+    .infra-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .infra-card {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.07);
+      background: var(--bg);
+      transition: all var(--trans);
+      align-items: flex-start;
+    }
+    .infra-card:hover { background: white; box-shadow: var(--shadow); border-color: rgba(0,103,71,.15); }
+    .infra-card-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .infra-card-icon svg { width: 26px; height: 26px; }
+    .infra-card h3 { font-weight: 700; color: var(--navy); margin-bottom: .3rem; font-size: 1rem; }
+    .infra-card p  { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .infra-tag {
+      display: inline-block;
+      background: var(--ak-green);
+      color: white;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .15rem .5rem;
+      border-radius: 99px;
+      margin-bottom: .5rem;
+    }
+
+    /* ─── LEADERSHIP ────────────────────────────────────────── */
+    #leadership {
+      background: var(--navy);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #leadership::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(120,205,230,.07) 0%, transparent 70%);
+    }
+    #leadership::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,103,71,.15) 0%, transparent 70%);
+    }
+    .leadership-header { text-align: center; margin-bottom: 3.5rem; }
+    .leadership-header .section-tag {
+      background: rgba(120,205,230,.12);
+      color: var(--sky);
+    }
+    .leadership-header .section-h2 { color: white; }
+    .leadership-header .section-lead { color: rgba(255,255,255,.55); margin: 0 auto; }
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media(min-width:680px) { .leaders-grid { grid-template-columns: 1fr 1fr; } }
+    .leader-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: all var(--trans);
+      position: relative;
+      z-index: 1;
+    }
+    .leader-card:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(120,205,230,.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+    .leader-profile {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .leader-photo {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid rgba(120,205,230,.4);
+      flex-shrink: 0;
+      background: var(--green-700);
+    }
+    .leader-photo-fallback {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      border: 3px solid rgba(120,205,230,.4);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .leader-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: .2rem;
+    }
+    .leader-role {
+      font-size: .82rem;
+      color: var(--sky);
+      font-weight: 500;
+    }
+    .leader-quote {
+      font-size: .92rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.8;
+      font-style: italic;
+      padding-right: 1rem;
+      border-right: 2px solid var(--gold);
+    }
+    .leader-domain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .domain-chip {
+      background: rgba(120,205,230,.1);
+      color: var(--sky);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .25rem .7rem;
+      border-radius: 99px;
+      border: 1px solid rgba(120,205,230,.2);
+    }
+
+    /* ─── INFRASTRUCTURE SECTION ─────────────────────────────── */
+    #infra { padding: 6rem 0; }
+    .infra-header { text-align: center; margin-bottom: 3rem; }
+    .infra-header .section-lead { margin: 0 auto; }
+    .infra-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media(min-width:600px) { .infra-cards-grid { grid-template-columns: 1fr 1fr; } }
+    @media(min-width:900px) { .infra-cards-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .infra-big-card {
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--trans);
+      cursor: default;
+    }
+    .infra-big-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .infra-big-card.green {
+      background: linear-gradient(135deg, var(--green-700), var(--green-900));
+      color: white;
+    }
+    .infra-big-card.sky {
+      background: linear-gradient(135deg, #1a4a6b, #1c3a5f);
+      color: white;
+    }
+    .infra-big-card.gold {
+      background: linear-gradient(135deg, #3d2b00, #5a3f00);
+      color: white;
+    }
+    .infra-big-card.light { background: white; border: 1px solid rgba(0,0,0,.07); }
+    .infra-big-card.akadima {
+      background: linear-gradient(135deg, #0a3d1a, #1a2a0a);
+      color: white;
+    }
+    .infra-big-card-glow {
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      top: -60px; left: -60px;
+      opacity: .15;
+    }
+    .infra-big-card.green  .infra-big-card-glow { background: var(--sky); }
+    .infra-big-card.sky    .infra-big-card-glow { background: var(--sky); }
+    .infra-big-card.gold   .infra-big-card-glow { background: var(--digital); }
+    .infra-big-card.akadima .infra-big-card-glow { background: var(--ak-green); }
+    .infra-big-card-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .infra-big-card.green  .infra-big-card-icon { background: rgba(255,255,255,.15); }
+    .infra-big-card.sky    .infra-big-card-icon { background: rgba(120,205,230,.2); }
+    .infra-big-card.gold   .infra-big-card-icon { background: rgba(240,171,0,.2); }
+    .infra-big-card.light  .infra-big-card-icon { background: rgba(0,103,71,.08); }
+    .infra-big-card.akadima .infra-big-card-icon { background: rgba(52,199,89,.2); }
+    .infra-big-card-icon svg { width: 26px; height: 26px; }
+    .infra-big-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: .6rem;
+      position: relative;
+    }
+    .infra-big-card p {
+      font-size: .88rem;
+      line-height: 1.7;
+      opacity: .8;
+      position: relative;
+    }
+    .infra-big-card.light h3 { color: var(--navy); }
+    .infra-big-card.light p  { color: var(--muted); opacity: 1; }
+    .infra-new-badge {
+      display: inline-block;
+      background: var(--ak-green);
+      color: white;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .15rem .55rem;
+      border-radius: 99px;
+      margin-bottom: .5rem;
+    }
+
+    /* ─── CTA BAND ───────────────────────────────────────────── */
+    #cta {
+      background: linear-gradient(135deg, var(--green-700) 0%, var(--green-500) 100%);
+      padding: 5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-inner h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: white;
+      margin-bottom: 1rem;
+    }
+    .cta-inner p {
+      color: rgba(255,255,255,.8);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .btn-white {
+      background: white;
+      color: var(--green-700);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: .9rem 2rem;
+      border-radius: 10px;
+      transition: all var(--trans);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.15); }
+    .btn-outline-white {
+      background: transparent;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .9rem 2rem;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,.5);
+      transition: all var(--trans);
+    }
+    .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,.1); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.6);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    @media(min-width:768px) { .footer-inner { grid-template-columns: 2fr 1fr 1fr; } }
+    .footer-brand .footer-logo {
+      height: 40px;
+      filter: brightness(0) invert(1) opacity(.8);
+      margin-bottom: 1rem;
+    }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 {
+      color: white;
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: .04em;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-col a {
+      font-size: .85rem;
+      color: rgba(255,255,255,.5);
+      transition: color var(--trans);
+    }
+    .footer-col a:hover { color: var(--sky); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: .8rem;
+    }
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { color: rgba(255,255,255,.4); transition: color var(--trans); }
+    .footer-bottom-links a:hover { color: var(--sky); }
+
+    /* ─── RESPONSIVE TWEAKS ─────────────────────────────────── */
+    @media(max-width:599px) {
+      .panel-card { padding: 1.5rem; }
+      .leaders-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-item:nth-child(2) { border-left: none; }
+    }
+
+    /* ─── ACCESSIBILITY ─────────────────────────────────────── */
+    :focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 3px;
+    }
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    /* ─── STICKY BOTTOM SLOGAN BAR ──────────────────────────── */
+    #slogan-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 900;
+      background: rgba(0, 40, 26, .82);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border-top: 1px solid rgba(120,205,230,.18);
+      padding: .6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      pointer-events: none;
+    }
+    #slogan-bar .slogan-text {
+      font-size: clamp(.82rem, 2vw, 1rem);
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    #slogan-bar .slogan-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: .7;
+      flex-shrink: 0;
+    }
+    #slogan-bar .slogan-logo {
+      height: 22px;
+      width: auto;
+      filter: brightness(0) invert(1) opacity(.55);
+      flex-shrink: 0;
+    }
+    /* Push page content up so it isn't hidden behind the bar */
+    body { padding-bottom: 44px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav id="navbar" class="at-top" role="navigation" aria-label="ניווט ראשי">
+  <div class="container">
+    <div class="nav-inner">
+
+      <!-- Brand -->
+      <div class="nav-brand">
+        <img id="nav-biu-logo"
+          src="https://www.biu.ac.il/themes/custom/biu/logo.svg"
+          alt="אוניברסיטת בר-אילן"
+          class="nav-logo"
+          onerror="this.style.display='none';document.getElementById('nav-biu-text').style.display='flex';"
+        />
+        <div id="nav-biu-text" style="display:none;width:44px;height:44px;background:#006747;color:white;font-weight:900;font-size:.85rem;border-radius:10px;align-items:center;justify-content:center;">BIU</div>
+        <img id="nav-symbol"
+          src="main%20symbol.jpg"
+          alt="סמל הפורטל"
+          class="nav-symbol"
+          onerror="this.style.display='none';"
+        />
+        <div class="nav-divider"></div>
+        <div class="nav-title">
+          <h1>מתחילים להשפיע על המחר. היום</h1>
+          <p>שער הכניסה לסגל האקדמי</p>
+        </div>
+      </div>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#journey">תהליך הקליטה</a></li>
+        <li><a href="#leadership">מנהיגות</a></li>
+        <li><a href="#infra">תשתיות</a></li>
+        <li><a href="#cta">צרו קשר</a></li>
+      </ul>
+
+      <a href="#cta" class="nav-cta">התחילו עכשיו</a>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger-btn" aria-label="פתח תפריט" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" role="dialog" aria-label="תפריט ניייד">
+  <ul>
+    <li><a href="#journey" class="mob-link">תהליך הקליטה</a></li>
+    <li><a href="#leadership" class="mob-link">מנהיגות</a></li>
+    <li><a href="#infra" class="mob-link">תשתיות מחקר</a></li>
+  </ul>
+  <a href="#cta" class="mob-cta mob-link">צרו קשר עם מתאמת הקליטה</a>
+</div>
+
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" aria-label="כותרת ראשית">
+  <div class="hero-bg-shapes">
+    <div class="hero-shape"></div>
+    <div class="hero-shape"></div>
+    <div class="hero-shape"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-inner" style="padding: 6rem 0 4rem;">
+
+        <!-- Text -->
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            תוכנית קליטת סגל 2026
+          </div>
+          <h2 class="hero-h1">
+            ברוכים הבאים לסגל<br/>
+            <em>אוניברסיטת בר-אילן</em>
+          </h2>
+          <p class="hero-slogan">מתחילים להשפיע על המחר. היום.</p>
+          <p class="hero-sub">
+            אנו מזמינים אתכם להצטרף לקהילה מחקרית מובילה — 119 מכוני מחקר, 300+ מעבדות, ושותפויות בינלאומיות בחזית הידע.
+          </p>
+          <div class="hero-actions">
+            <a href="#journey" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              התחילו בתהליך הקליטה
+            </a>
+            <a href="#cta" class="btn-ghost">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.27 7.11a16 16 0 006.62 6.62l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+              צרו קשר לתיאום סיור
+            </a>
+          </div>
+          <div class="hero-mini-stats">
+            <div class="hero-mini-stat"><strong>119</strong><span>מכוני מחקר</span></div>
+            <div class="hero-mini-stat"><strong>300+</strong><span>מעבדות</span></div>
+            <div class="hero-mini-stat"><strong>63</strong><span>מענקי ISF</span></div>
+            <div class="hero-mini-stat"><strong>167M ₪</strong><span>החזרת מדענים</span></div>
+          </div>
+        </div>
+
+        <!-- Visual -->
+        <div class="hero-visual">
+          <div class="hero-visual-ring">
+            <img
+              id="hero-symbol"
+              src="main%20symbol.jpg"
+              alt="סמל מחקר בר-אילן"
+              class="hero-visual-img"
+              onerror="
+                this.style.display='none';
+                document.getElementById('hero-symbol-fallback').style.display='flex';
+              "
+            />
+            <div id="hero-symbol-fallback" style="display:none;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);align-items:center;justify-content:center;border:2px dashed rgba(120,205,230,.3);">
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(120,205,230,.6)" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll" aria-hidden="true">
+    <span>גלול מטה</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg>
+  </div>
+</section>
+
+
+<!-- ═══════════ STATS BAR ═══════════ -->
+<section id="stats" aria-label="נתוני מחקר">
+  <div class="container">
+    <div class="stats-grid">
+
+      <div class="stat-item reveal">
+        <div class="stat-icon" style="background:rgba(0,103,71,.1);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#006747" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div class="stat-num" data-target="119">0</div>
+        <div class="stat-label">מכוני מחקר פעילים</div>
+      </div>
+
+      <div class="stat-item reveal" style="transition-delay:.1s">
+        <div class="stat-icon" style="background:rgba(0,140,94,.1);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#008C5E" stroke-width="2"><path d="M6 2v20M6 2l6 4 6-4M6 22l6-4 6 4M12 6v12"/></svg>
+        </div>
+        <div class="stat-num" data-target="300" data-suffix="+">0</div>
+        <div class="stat-label">מעבדות מחקר מתקדמות</div>
+      </div>
+
+      <div class="stat-item reveal" style="transition-delay:.2s">
+        <div class="stat-icon" style="background:rgba(198,156,109,.1);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C69C6D" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="stat-num" data-target="63">0</div>
+        <div class="stat-label">זכיות מענקי ISF תשפ"ה</div>
+      </div>
+
+      <div class="stat-item reveal" style="transition-delay:.3s">
+        <div class="stat-icon" style="background:rgba(240,171,0,.1);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F0AB00" stroke-width="2"><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-4.2-7.8-1.4 1.4M5.6 18.4l-1.4 1.4m14.2 0-1.4-1.4M5.6 5.6 4.2 4.2M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </div>
+        <div class="stat-num" data-target="167" data-suffix="M ₪">0</div>
+        <div class="stat-label">תוכנית החזרת מדענים</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ JOURNEY TABS ═══════════ -->
+<section id="journey" aria-label="מסע הקליטה">
+  <div class="container">
+
+    <div class="journey-header reveal">
+      <span class="section-tag">מסע הקליטה</span>
+      <h2 class="section-h2">כל מה שצריך לדעת,<br/><em>במקום אחד</em></h2>
+      <p class="section-lead">תהליך הקליטה בבר-אילן מלווה אתכם לאורך כל השלבים — ממענקי פתיחה ועד הקמת מעבדה מתפקדת.</p>
+    </div>
+
+    <div class="journey-layout">
+
+      <!-- Sidebar tabs -->
+      <nav class="tab-nav reveal-right" aria-label="ניווט תכנים">
+        <div class="tab-nav-title">בחרו נושא</div>
+        <button class="tab-btn active" data-tab="process" aria-selected="true" role="tab">
+          <span class="tab-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </span>
+          תהליך הקליטה
+          <svg class="tab-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="tab-btn" data-tab="grants" aria-selected="false" role="tab">
+          <span class="tab-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+          </span>
+          מענקי קליטה ומימון
+          <svg class="tab-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="tab-btn" data-tab="labs" aria-selected="false" role="tab">
+          <span class="tab-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v6l-2 4v8a2 2 0 002 2h12a2 2 0 002-2v-8l-2-4V2M6 2h12M9 2v6m6-6v6M4 22V12h16v10"/></svg>
+          </span>
+          הקמת מעבדת מחקר
+          <svg class="tab-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="tab-btn" data-tab="infra-tab" aria-selected="false" role="tab">
+          <span class="tab-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          תשתיות ייחודיות
+          <svg class="tab-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </nav>
+
+      <!-- Content panels -->
+      <div class="reveal-left">
+
+        <!-- Process tab -->
+        <div id="panel-process" class="tab-panel active" role="tabpanel">
+          <div class="panel-card">
+            <h2 class="panel-h2">תהליך הקליטה וליווי אישי</h2>
+            <p class="panel-lead">רשות המחקר וצוות משאבי אנוש מלווים אתכם צעד אחר צעד. אנו מאמינים במתן שירות מותאם אישית כדי לאפשר לכם להתמקד בדבר החשוב ביותר — המחקר שלכם.</p>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>פגישת היכרות ומיפוי צרכים</h4>
+                  <p>פגישה עם נציגי רשות המחקר המוקצים לאזור הגיאוגרפי שלך — מיפוי צרכי המעבדה, הציוד, והצוות.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>הגשת בקשות למענקי קליטה</h4>
+                  <p>ליווי צמוד בהגשת בקשות לקרנות תחרותיות (ISF, ERC) ולתוכנית הלאומית להחזרת מדענים.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>קליטה אדמיניסטרטיבית ואקדמית</h4>
+                  <p>השלמת חוזים, תיאום מערכת שעות, והקלות בעומס ההוראה בשנים הראשונות.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                  <h4>הקמת המעבדה ורכש ציוד</h4>
+                  <p>ליווי הנדסי מלא, מסלול ירוק לרכש בינלאומי, וטיפול בהיתרי בטיחות ורגולציה.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grants tab -->
+        <div id="panel-grants" class="tab-panel" role="tabpanel">
+          <div class="panel-card">
+            <h2 class="panel-h2">מענקי קליטה ומימון מחקר</h2>
+            <p class="panel-lead">בר-אילן, יחד עם רשויות המדינה, מעמידה לרשות סגל חדש מגוון כלי מימון להזנקת המחקר העצמאי.</p>
+            <div class="grants-grid">
+              <div class="grant-card featured">
+                <div class="grant-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  תוכנית לאומית
+                </div>
+                <h3>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F0AB00" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                  תוכנית החזרת מדענים
+                </h3>
+                <p>תקציב כולל של 167 מיליון ₪ להחזרת חוקרים מצטיינים. בר-אילן מלווה חוקרים בהגשה ובקבלת מענקי ציוד והקמה.</p>
+                <a href="https://www.biu.ac.il/en/article/581760" target="_blank" rel="noopener" class="grant-link">
+                  קראו עוד
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                </a>
+              </div>
+              <div class="grant-card">
+                <h3>מענקי ISF</h3>
+                <p>סיוע פרטני באמצעות עורכי בקשות מקצועיים. 63 זכיות בשנת תשפ"ה.</p>
+              </div>
+              <div class="grant-card">
+                <h3>מענקי ERC</h3>
+                <p>ליווי בהגשה לאיחוד האירופי. הקלות בעומס ההוראה לזוכים.</p>
+              </div>
+              <div class="grant-card">
+                <h3>תמיכה פנימית</h3>
+                <p>תקציבי קליטה פנימיים מטעם הרקטור — נסיעות, כנסים, עוזרי מחקר.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Labs tab -->
+        <div id="panel-labs" class="tab-panel" role="tabpanel">
+          <div class="panel-card">
+            <h2 class="panel-h2">הקמת מעבדת מחקר</h2>
+            <div class="labs-image">
+              <div class="labs-image-overlay">
+                <h3>מתחמים טכנולוגיים חדישים</h3>
+                <p style="color:#78CDE6;">ליווי מלא מאפיון הצרכים ועד גזירת הסרט</p>
+              </div>
+            </div>
+            <p class="panel-lead">הקמת מעבדה היא פרויקט מורכב — אנו כאן כדי לפשט אותו. מחלקת הבינוי ותשתיות המחקר עובדת יד ביד עם החוקר/ת מהיום הראשון.</p>
+            <ul class="checklist">
+              <li>
+                <div class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+                <div><strong>אפיון הנדסי ומדעי</strong><span>ישיבות תכנון עם מהנדסי האוניברסיטה ומנהלי מכוני התשתית.</span></div>
+              </li>
+              <li>
+                <div class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+                <div><strong>רכש והצטיידות</strong><span>מסלול ירוק לרכש ציוד מדעי כבד מחו"ל, כולל טיפול במכס ושילוח.</span></div>
+              </li>
+              <li>
+                <div class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+                <div><strong>בטיחות ורגולציה</strong><span>הסדרת אישורי עבודה מול ממונה הבטיחות וועדות אתיקה (Helsinki / IACUC).</span></div>
+              </li>
+              <li>
+                <div class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+                <div><strong>גיוס צוות מחקר</strong><span>סיוע בפרסום משרות, מלגות לסטודנטים, ותיאום עם מדור כ"א.</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Infra tab -->
+        <div id="panel-infra-tab" class="tab-panel" role="tabpanel">
+          <div class="panel-card">
+            <h2 class="panel-h2">תשתיות ייחודיות ושיתופי פעולה</h2>
+            <p class="panel-lead">כחברי סגל, תזכו לגישה ל-119 מכוני מחקר ולמוקדי מצוינות ייחודיים בקנה מידה לאומי ובינלאומי.</p>
+            <div class="infra-list">
+              <div class="infra-card">
+                <div class="infra-card-icon" style="background:rgba(0,103,71,.1);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#006747" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                </div>
+                <div>
+                  <h3>מרכז הננוטכנולוגיה וחומרים מתקדמים (BINA)</h3>
+                  <p>המרכז הגדול ביותר בישראל. חדרים נקיים ברמה עולמית, פוטוניקה, ביולוגיה מבנית, קלינטק ועוד.</p>
+                </div>
+              </div>
+              <div class="infra-card">
+                <div class="infra-card-icon" style="background:rgba(52,199,89,.1);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                  <span class="infra-tag">חדש!</span>
+                  <h3>Health Tech Valley — שיבא</h3>
+                  <p>שיתוף פעולה אסטרטגי עם המרכז הרפואי שיבא. 10 מעבדות ניסוי ו-5 מעבדות ביואינפורמטיקה.</p>
+                </div>
+              </div>
+              <div class="infra-card">
+                <div class="infra-card-icon" style="background:rgba(240,171,0,.1);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#F0AB00" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <div>
+                  <h3>מעבדת אב-טיפוס — משרד האנרגיה</h3>
+                  <p>האוניברסיטה היחידה בישראל עם מעבדת אב-טיפוס לאומית. מחקר עד מוצר תעשייתי.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end reveal-left -->
+    </div><!-- end journey-layout -->
+  </div>
+</section>
+
+
+<!-- ═══════════ LEADERSHIP ═══════════ -->
+<section id="leadership" aria-label="מנהיגות אקדמית">
+  <div class="container">
+
+    <div class="leadership-header reveal">
+      <span class="section-tag">מנהיגות</span>
+      <h2 class="section-h2">מסר מהנהגת<br/>מערך המחקר</h2>
+      <p class="section-lead">שני סגני הנשיא המובילים את תחומי המחקר וקשרי התעשייה של האוניברסיטה.</p>
+    </div>
+
+    <div class="leaders-grid">
+
+      <!-- Leader 1 — ירון שב-טל -->
+      <div class="leader-card reveal" style="transition-delay:.1s">
+        <div class="leader-profile">
+          <img
+            src="%D7%99%D7%A8%D7%95%D7%9F%20%D7%A9%D7%91-%D7%98%D7%9C%20(1).png"
+            alt="פרופ' ירון שב-טל"
+            class="leader-photo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="leader-photo-fallback" style="display:none;">י.ש</div>
+          <div>
+            <div class="leader-name">פרופ' ירון שב-טל</div>
+            <div class="leader-role">סגן הנשיא למחקר</div>
+          </div>
+        </div>
+        <blockquote class="leader-quote">
+          "בר-אילן מחויבת לאפשר ביצוע מחקר בכל תחומי המדע וההנדסה ברמות הגבוהות ביותר. ההשקעה בסגל החדש ובתשתיות שלנו היא ההשקעה בעתיד המדע בישראל."
+        </blockquote>
+        <div class="leader-domain">
+          <span class="domain-chip">ביולוגיה של התא</span>
+          <span class="domain-chip">מענקי ISF</span>
+          <span class="domain-chip">מצוינות מחקרית</span>
+        </div>
+      </div>
+
+      <!-- Leader 2 — זאב זלבסקי -->
+      <div class="leader-card reveal" style="transition-delay:.2s">
+        <div class="leader-profile">
+          <img
+            src="%D7%96%D7%90%D7%91-%D7%96%D7%9C%D7%91%D7%A1%D7%A7%D7%99-7.png"
+            alt="פרופ' זאב זלבסקי"
+            class="leader-photo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="leader-photo-fallback" style="display:none;">ז.ז</div>
+          <div>
+            <div class="leader-name">פרופ' זאב זלבסקי</div>
+            <div class="leader-role">סגן הנשיא לקשרי תעשייה</div>
+          </div>
+        </div>
+        <blockquote class="leader-quote">
+          "בר-אילן מחויבת לקידום שיתופי פעולה עם תעשייה, חיוניים להנעת חדשנות ולתרגום מחקר לפתרונות מעשיים. המחקר שלנו מתמודד עם אתגרי העולם האמיתי."
+        </blockquote>
+        <div class="leader-domain">
+          <span class="domain-chip">פוטוניקה</span>
+          <span class="domain-chip">Health Tech Valley</span>
+          <span class="domain-chip">שותפויות תעשייה</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ INFRASTRUCTURE ═══════════ -->
+<section id="infra" aria-label="תשתיות מחקר">
+  <div class="container">
+
+    <div class="infra-header reveal">
+      <span class="section-tag">תשתיות מחקר</span>
+      <h2 class="section-h2">119 מכוני מחקר.<br/><em>אחת לא מספיקה.</em></h2>
+      <p class="section-lead">מהננוטכנולוגיה ועד ה-AI, מהרפואה ועד האנרגיה — הגישה לתשתיות עולמיות היא ביתרון הבלעדי שלכם בבר-אילן.</p>
+    </div>
+
+    <div class="infra-cards-grid">
+
+      <div class="infra-big-card green reveal" style="transition-delay:.05s">
+        <div class="infra-big-card-glow"></div>
+        <div class="infra-big-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3>מרכז ננוטכנולוגיה BINA</h3>
+        <p>הגדול בישראל. ננו-חומרים, פוטוניקה, ביו-רפואה, אנרגיה וחדרים נקיים ברמה עולמית.</p>
+      </div>
+
+      <div class="infra-big-card sky reveal" style="transition-delay:.1s">
+        <div class="infra-big-card-glow"></div>
+        <div class="infra-big-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#78CDE6" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <span class="infra-new-badge">חדש 2026</span>
+        <h3>Health Tech Valley</h3>
+        <p>קמפוס מחקר בשיבא — 10 מעבדות ניסוי ו-5 מעבדות ביואינפורמטיקה.</p>
+      </div>
+
+      <div class="infra-big-card gold reveal" style="transition-delay:.15s">
+        <div class="infra-big-card-glow"></div>
+        <div class="infra-big-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F0AB00" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>מעבדת אנרגיה לאומית</h3>
+        <p>האוניברסיטה היחידה בישראל עם מעבדת אב-טיפוס מטעם משרד האנרגיה.</p>
+      </div>
+
+      <div class="infra-big-card light reveal" style="transition-delay:.2s">
+        <div class="infra-big-card-icon" style="background:rgba(0,83,159,.1);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00539F" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>מרכז מחשוב עתיר ביצועים</h3>
+        <p>תשתית HPC לחישובים מדעיים, AI ו-Big Data בקנה מידה לאומי.</p>
+      </div>
+
+      <div class="infra-big-card akadima reveal" style="transition-delay:.25s">
+        <div class="infra-big-card-glow"></div>
+        <div class="infra-big-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <h3>מכון גונדה — מדעי המוח</h3>
+        <p>מחקר בין-תחומי בעצבוב, קוגניציה, ומחלות נוירולוגיות עם הציוד המתקדם בעולם.</p>
+      </div>
+
+      <div class="infra-big-card light reveal" style="transition-delay:.3s">
+        <div class="infra-big-card-icon" style="background:rgba(155,89,182,.1);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9B59B6" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>מרכז סייבר וקריפטוגרפיה</h3>
+        <p>מחקר ביטחוני וקריפטוגרפיה מתקדמת בשיתוף גופי ביטחון ותעשייה.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ CTA ═══════════ -->
+<section id="cta" aria-label="קריאה לפעולה">
+  <div class="cta-inner">
+    <div class="container">
+      <h2 class="reveal">מוכנים לצאת לדרך?</h2>
+      <p class="reveal">צוות רשות המחקר ממתין לפנייתכם לתיאום פגישת היכרות אישית.</p>
+      <div class="cta-actions reveal">
+        <a href="mailto:research@biu.ac.il" class="btn-white">
+          צרו קשר עם מתאמת הקליטה
+        </a>
+        <a href="https://research.biu.ac.il/he" target="_blank" rel="noopener" class="btn-outline-white">
+          לאתר רשות המחקר
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <img
+          src="https://www.biu.ac.il/themes/custom/biu/logo.svg"
+          alt="אוניברסיטת בר-אילן"
+          class="footer-logo"
+          onerror="this.style.display='none';"
+        />
+        <p>שער הכניסה לסגל האקדמי החדש. אוניברסיטת בר-אילן — מתחילים להשפיע על המחר. היום.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>ניווט מהיר</h4>
+        <ul>
+          <li><a href="#journey">תהליך הקליטה</a></li>
+          <li><a href="#journey" onclick="switchTab('grants')">מענקים ומימון</a></li>
+          <li><a href="#leadership">מנהיגות</a></li>
+          <li><a href="#infra">תשתיות</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>קישורים</h4>
+        <ul>
+          <li><a href="https://research.biu.ac.il/he" target="_blank" rel="noopener">רשות המחקר</a></li>
+          <li><a href="https://www.biu.ac.il/science-and-research" target="_blank" rel="noopener">מדע ומחקר</a></li>
+          <li><a href="https://cris.biu.ac.il" target="_blank" rel="noopener">CRIS BIU</a></li>
+          <li><a href="https://www.biu.ac.il/en/article/581760" target="_blank" rel="noopener">קליטת חוקרים</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 אוניברסיטת בר-אילן. כל הזכויות שמורות.</p>
+      <div class="footer-bottom-links">
+        <a href="#">נגישות</a>
+        <a href="#">מדיניות פרטיות</a>
+        <a href="#">תנאי שימוש</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+  /* ── Navbar scroll behavior ── */
+  const navbar = document.getElementById('navbar');
+  function updateNavbar() {
+    if (window.scrollY > 60) {
+      navbar.classList.remove('at-top');
+      navbar.classList.add('floating');
+    } else {
+      navbar.classList.add('at-top');
+      navbar.classList.remove('floating');
+    }
+  }
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  updateNavbar();
+
+  /* ── Mobile menu ── */
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const mobileMenu   = document.getElementById('mobile-menu');
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ── Tab switching ── */
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const active = btn.dataset.tab === tabId;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+    });
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  /* ── Animated counters ── */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+  let countersStarted = false;
+
+  /* ── Scroll reveal ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  /* ── Counter observer (trigger when stats section is visible) ── */
+  const statsSection = document.getElementById('stats');
+  const counterObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !countersStarted) {
+      countersStarted = true;
+      document.querySelectorAll('[data-target]').forEach(animateCounter);
+      counterObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  if (statsSection) counterObserver.observe(statsSection);
+
+  /* ── Smooth scroll for anchor links ── */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ── Active nav link highlight on scroll ── */
+  const sections = document.querySelectorAll('section[id], div[id="cta"]');
+  const navLinks  = document.querySelectorAll('.nav-links a[href^="#"]');
+  const activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => {
+          a.style.opacity = a.getAttribute('href') === '#' + entry.target.id ? '1' : '';
+          a.style.color   = a.getAttribute('href') === '#' + entry.target.id ? 'var(--green-700)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.45 });
+  sections.forEach(s => activeObserver.observe(s));
+</script>
+
+<!-- ═══════════ STICKY BOTTOM SLOGAN BAR ═══════════ -->
+<div id="slogan-bar" aria-hidden="true">
+  <img
+    src="https://www.biu.ac.il/themes/custom/biu/logo.svg"
+    alt=""
+    class="slogan-logo"
+    onerror="this.style.display='none';"
+  />
+  <span class="slogan-dot"></span>
+  <span class="slogan-text">מתחילים להשפיע על המחר. היום.</span>
+  <span class="slogan-dot"></span>
+  <img
+    src="https://www.biu.ac.il/themes/custom/biu/logo.svg"
+    alt=""
+    class="slogan-logo"
+    onerror="this.style.display='none';"
+  />
+</div>
+</body>
+</html>
